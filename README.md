@@ -1,36 +1,192 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# OpenAI Chatbot Platform
 
-## Getting Started
+A portfolio-grade, multi-user AI chat application built with Next.js, Node.js,
+MongoDB, and the OpenAI Responses API.
 
-First, run the development server:
+The project demonstrates production-minded backend organization, secure
+authentication, role-based authorization, persistent conversation history, and
+real-time response streaming.
+
+## Highlights
+
+- Token-by-token OpenAI response streaming
+- Persistent MongoDB conversation history
+- User registration and credential login
+- bcrypt password hashing
+- Signed JWT sessions stored in HTTP-only cookies
+- User and administrator roles
+- Server-enforced chat ownership
+- Protected user and admin routes
+- Markdown rendering for assistant responses
+- Responsive, full-screen ChatGPT-inspired interface
+- Auto-growing message composer
+- Conversation navigation and jump-to-latest behavior
+- Layered backend architecture
+
+## Technology stack
+
+| Area | Technology |
+| --- | --- |
+| Frontend | React 19, Next.js 16 App Router |
+| Backend | Node.js, Next.js Route Handlers |
+| AI | OpenAI JavaScript SDK, Responses API |
+| Database | MongoDB native driver |
+| Authentication | bcryptjs, JOSE JWT, HTTP-only cookies |
+| Validation | Zod |
+| Rendering | react-markdown, CSS Modules |
+
+## Architecture
+
+The HTTP layer remains intentionally thin:
+
+```text
+Client component
+      |
+      v
+Next.js Route Handler
+      |
+      v
+Service layer
+      |
+      v
+Repository layer
+      |
+      v
+MongoDB / OpenAI
+```
+
+Responsibilities are separated as follows:
+
+```text
+src/
+|-- app/             Pages, layouts, and HTTP Route Handlers
+|   |-- login/       Public authentication page
+|   |-- chat/        Authenticated chat page
+|   |-- admin/       Administrator dashboard
+|   |-- settings/    Profile, settings, and help
+|   `-- api/         Auth, chat, history, and admin endpoints
+|-- components/      Client-side UI components
+|-- models/          Document factories and safe serializers
+|-- repositories/    MongoDB queries
+|-- services/        Business and integration logic
+|-- validations/     Zod request schemas
+`-- lib/             Database, sessions, and API infrastructure
+```
+
+In the Next.js App Router, `route.js` files provide the controller boundary.
+They handle HTTP concerns and delegate application behavior to services.
+
+## Security design
+
+- OpenAI and MongoDB credentials remain server-side.
+- `.env.local` is excluded from Git.
+- Passwords are hashed with bcrypt before storage.
+- Session JWTs are signed using a private server secret.
+- Session cookies are HTTP-only, same-site, and secure in production.
+- Every chat read and write includes the authenticated user ID.
+- Admin APIs verify the `admin` role on the server.
+- User records are serialized without exposing password hashes.
+- API payloads are validated before use.
+
+> This portfolio project provides a strong security baseline. A public
+> production service should additionally implement rate limiting, email
+> verification, password recovery, audit logging, monitoring, and abuse
+> controls.
+
+## Local setup
+
+### 1. Clone and install
+
+```bash
+git clone https://github.com/murtazaahmad1122/openai-chatbot-nextjs.git
+cd openai-chatbot-nextjs
+npm install
+```
+
+### 2. Configure environment variables
+
+Copy `.env.example` to `.env.local`, then provide your private values:
+
+```bash
+copy .env.example .env.local
+```
+
+On macOS or Linux:
+
+```bash
+cp .env.example .env.local
+```
+
+Required variables:
+
+```env
+OPENAI_API_KEY=your_openai_api_key
+MONGODB_URI=mongodb://127.0.0.1:27017
+MONGODB_DB=openai_chat
+SESSION_SECRET=replace_with_a_random_secret_of_at_least_32_characters
+
+ADMIN_NAME=Administrator
+ADMIN_EMAIL=admin@example.com
+ADMIN_PASSWORD=replace_with_a_strong_password_of_12_or_more_characters
+```
+
+Never commit `.env.local` and never prefix private values with `NEXT_PUBLIC_`.
+
+### 3. Create the administrator
+
+```bash
+npm run create-admin
+```
+
+The script safely hashes the configured password and creates or updates the
+administrator in MongoDB.
+
+### 4. Start development
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Application routes
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Route | Access | Purpose |
+| --- | --- | --- |
+| `/` | Public | Redirect based on authentication |
+| `/login` | Public | Login and registration |
+| `/chat` | Authenticated | AI conversations and history |
+| `/settings` | Authenticated | Profile, settings, and help |
+| `/admin` | Admin | User and conversation statistics |
 
-## Learn More
+## Useful commands
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run dev
+npm run lint
+npm run build
+npm run start
+npm run create-admin
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Data model overview
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Users store identity, password hash, role, and timestamps. Chats store their
+owner ID, title, ordered message history, and timestamps. Assistant responses
+are streamed to the browser and persisted after generation completes.
 
-## Deploy on Vercel
+## Roadmap
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+See [ROADMAP.md](ROADMAP.md) for planned engineering work, including automated
+tests, rate limiting, account recovery, advanced AI tools, observability, and
+deployment improvements.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Author
+
+**Murtaza Ahmad**
+
+- GitHub: [@murtazaahmad1122](https://github.com/murtazaahmad1122)
+
+## License
+
+This project is available under the [MIT License](LICENSE).

@@ -1,0 +1,27 @@
+.page { min-height: 100svh; padding: 28px; color: #242733; background: #f4f5f8; }
+.panel { width: min(1050px, 100%); min-height: calc(100svh - 56px); display: grid; grid-template-columns: 240px 1fr; margin: auto; overflow: hidden; background: #fff; border: 1px solid #e2e5eb; border-radius: 20px; box-shadow: 0 18px 55px rgba(25, 29, 42, .08); }
+.panel aside { padding: 28px 22px; background: #171925; color: #fff; }
+.panel aside > a { color: #aeb1bf; font-size: 12px; }
+.panel h1 { margin: 28px 0 20px; font-size: 22px; }
+.panel nav { display: grid; gap: 5px; }
+.panel nav a { padding: 10px; color: #aeb1bf; border-radius: 8px; font-size: 13px; }
+.panel nav a:hover { color: #fff; background: #292c39; }
+.content { padding: 40px clamp(24px, 6vw, 75px); overflow-y: auto; scroll-behavior: smooth; }
+.content section { padding: 8px 0 40px; border-bottom: 1px solid #e8eaf0; }
+.content section + section { padding-top: 40px; }
+.eyebrow { color: #5a4fd1 !important; font-size: 11px !important; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
+.content h2 { margin: 7px 0 12px; font-size: 24px; letter-spacing: -.035em; }
+.content p { color: #6f7381; font-size: 14px; line-height: 1.7; }
+.content dl { margin-top: 18px; }
+.content dl div { display: grid; grid-template-columns: 140px 1fr; padding: 13px 0; border-top: 1px solid #eceef2; font-size: 13px; }
+.content dt { color: #777b88; }
+.content dd { text-transform: capitalize; }
+@media (max-width: 700px) {
+  .page { padding: 0; }
+  .panel { min-height: 100svh; grid-template-columns: 1fr; border: 0; border-radius: 0; }
+  .panel aside { padding: 18px; }
+  .panel h1 { margin: 16px 0 10px; }
+  .panel nav { display: flex; overflow-x: auto; }
+  .panel nav a { white-space: nowrap; }
+  .content { padding: 28px 20px; }
+}

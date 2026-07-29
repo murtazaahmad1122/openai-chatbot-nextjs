@@ -1,0 +1,19 @@
+.page { min-height: 100svh; padding: 40px; background: #f4f5f8; color: #242733; }
+.panel { width: min(1050px, 100%); margin: auto; overflow: hidden; background: #fff; border: 1px solid #e2e5eb; border-radius: 20px; box-shadow: 0 18px 55px rgba(25, 29, 42, .08); }
+.panel header { display: flex; align-items: center; padding: 27px 30px; border-bottom: 1px solid #e8eaf0; }
+.panel header p { color: #6156ce; font-size: 11px; font-weight: 750; letter-spacing: .09em; text-transform: uppercase; }
+.panel h1 { margin-top: 4px; font-size: 24px; letter-spacing: -.04em; }
+.panel header a { margin-left: auto; padding: 9px 12px; color: #554ac3; background: #f0effc; border-radius: 9px; font-size: 12px; font-weight: 650; }
+.tableWrap { overflow-x: auto; }
+.panel table { width: 100%; border-collapse: collapse; }
+.panel th, .panel td { padding: 16px 30px; border-bottom: 1px solid #eff0f4; text-align: left; font-size: 13px; }
+.panel th { color: #777b88; background: #fafbfc; font-size: 11px; text-transform: uppercase; }
+.panel td strong, .panel td span { display: block; }
+.panel td > span { margin-top: 3px; color: #858997; font-size: 11px; }
+.role { display: inline-block !important; width: fit-content; padding: 4px 7px; color: #5145be !important; background: #efedff; border-radius: 6px; font-weight: 700; text-transform: capitalize; }
+.error { margin: 28px; padding: 16px; color: #a82920; background: #fff2f0; border-radius: 10px; }
+@media (max-width: 650px) {
+  .page { padding: 0; }
+  .panel { min-height: 100svh; border: 0; border-radius: 0; }
+  .panel header, .panel th, .panel td { padding-left: 16px; padding-right: 16px; }
+}
