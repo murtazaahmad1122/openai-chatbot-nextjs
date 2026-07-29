@@ -1,0 +1,53 @@
+services:
+  mongodb:
+    image: mongo:8
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  app:
+    build:
+      context: .
+      target: runner
+    restart: unless-stopped
+    env_file:
+      - .env.local
+    environment:
+      MONGODB_URI: mongodb://mongodb:27017
+      MONGODB_DB: ${MONGODB_DB:-openai_chat}
+      NODE_ENV: production
+    ports:
+      - "3000:3000"
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--spider", "http://127.0.0.1:3000/api/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  cypress:
+    image: cypress/included:15.19.0
+    profiles: ["test"]
+    working_dir: /e2e
+    environment:
+      CYPRESS_baseUrl: http://app:3000
+    volumes:
+      - ./cypress:/e2e/cypress:ro
+      - ./cypress.config.js:/e2e/cypress.config.js:ro
+    depends_on:
+      app:
+        condition: service_healthy
+
+volumes:
+  mongodb_data:

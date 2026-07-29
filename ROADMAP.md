@@ -8,8 +8,9 @@ into a production-ready AI platform.
 - [ ] Unit tests for services, serializers, and validation schemas
 - [ ] Repository integration tests using a dedicated MongoDB test database
 - [ ] API tests for authentication, authorization, and chat ownership
-- [ ] Browser tests for login, streaming, history, and admin access
-- [ ] Continuous integration for lint, tests, and production builds
+- [x] Initial Cypress coverage for authentication, route protection, and responsive UI
+- [ ] Expanded browser tests for streaming, history, and admin workflows
+- [x] Continuous integration for lint, production builds, and Cypress tests
 
 ## Phase 2 - Authentication hardening
 
@@ -42,7 +43,9 @@ into a production-ready AI platform.
 
 ## Phase 5 - Deployment
 
-- [ ] Containerized local and production environments
+- [x] Multi-stage production Docker image
+- [x] Docker Compose application and MongoDB environment
+- [x] Container and database health checks
 - [ ] Managed MongoDB deployment
 - [ ] Secret management through the hosting platform
 - [ ] Preview deployments for pull requests

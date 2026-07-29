@@ -34,6 +34,8 @@ real-time response streaming.
 | Authentication | bcryptjs, JOSE JWT, HTTP-only cookies |
 | Validation | Zod |
 | Rendering | react-markdown, CSS Modules |
+| Containers | Docker, Docker Compose |
+| Testing | Cypress E2E, GitHub Actions |
 
 ## Architecture
 
@@ -167,7 +169,67 @@ npm run lint
 npm run build
 npm run start
 npm run create-admin
+npm run test:e2e
+npm run cypress:open
 ```
+
+## Docker
+
+The application uses a multi-stage Docker build. Only the optimized Next.js
+standalone server and required runtime files are copied into the final,
+non-root container.
+
+Start the application and MongoDB:
+
+```bash
+docker compose up --build
+```
+
+The services include:
+
+- `app`: production Next.js standalone server
+- `mongodb`: persistent MongoDB 8 database
+- health checks for both the application and database
+- a named MongoDB volume
+
+Stop the environment:
+
+```bash
+docker compose down
+```
+
+Remove the development database volume as well:
+
+```bash
+docker compose down -v
+```
+
+## Cypress testing
+
+Cypress covers protected-route behavior, authentication UI states, API access
+control, and mobile responsiveness.
+
+Run Cypress headlessly with an isolated Next.js server on port `3100`:
+
+```bash
+npm run test:e2e
+```
+
+Open the interactive Cypress application:
+
+```bash
+npm run dev:test
+npm run cypress:open
+```
+
+The tests can also run inside Docker:
+
+```bash
+docker compose --profile test run --rm cypress
+```
+
+GitHub Actions runs lint, the production build, and Cypress tests for pushes to
+`main` and for pull requests.
 
 ## Data model overview
 

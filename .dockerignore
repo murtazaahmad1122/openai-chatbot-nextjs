@@ -1,0 +1,12 @@
+.git
+.github
+.next
+node_modules
+cypress
+cypress.config.js
+.env*
+!.env.example
+npm-debug.log*
+README.md
+ROADMAP.md
+SECURITY.md
